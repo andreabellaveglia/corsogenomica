@@ -100,6 +100,32 @@ cd ..
 hmm-assembler.pl Anoste_rnd1 forge > Anoste_rnd1.hmm
 ```
 
+Una volta finito il primo round possiamo proseguire al secondo round nel quale potremo utilizzare i modelli di predizione inferiti durante il primo round. 
+
+Maker è un pacchetto di programmi e dunque se volessimo indagare quali dei programmi del pacchetto sono stati usati per il primo round dell'annotazione possiamo stampare con _awk_ la seconda colonna del file Anoste_rnd1.all.gff per poi ordinare la colonna e indentificare le istanze uniche nella colonna. 
+
+```
+awk '{print $2}' Anoste_rnd1.all.gff | sort | uniq
+
+.
+3
+blastx
+maker
+protein2genome
+repeatmasker
+```
+
+Se invece vogliamo filtrare il file per avere solo le righe che hanno una particolare caratteristica possiamo fare così:
+
+```
+awk '$2 == "protein2genome" {print $0}' Anoste_rnd1.all.gff  #con la prima parte stampiamo solo le righe protein2genome mentre con print $0 stampiamo tutta la riga e non solo la colonna filtrata. 
+```
+
+Creiamo così due file: protein2genome.gff e repeatmasker.gff che potremo inserire al posto dei proteomi delle specie affini e della libreria delle porzioni ripetute che abbiamo usato nel primo round, spostando così l'analisi dalla ricerca delle omologie all'utilizzo dei modelli che abbiamo creato. 
+
+```
+maker -base Anoste_rnd2  #in questo modo lanciamo lo script per la seconda annotazione, per la terza annotazione semplicemente bisognerebbe sostituire i modelli inferiti nel primo round con quelli inferiti nel secondo. 
+```
 
 
 
