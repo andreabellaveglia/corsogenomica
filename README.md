@@ -127,7 +127,12 @@ Creiamo così due file: protein2genome.gff e repeatmasker.gff che potremo inseri
 maker -base Anoste_rnd2  #in questo modo lanciamo lo script per la seconda annotazione, per la terza annotazione semplicemente bisognerebbe sostituire i modelli inferiti nel primo round con quelli inferiti nel secondo. 
 ```
 
+# Dataset creation 
 
+Per la nostra analisi abbiamo innanzitutto creato un set di genomi di specie selezionate per poter rispondere alla nostra domanda biologica. 
 
+```
+for gff in *; do agat_sp_keep_longest_isoform.pl --gff "$gff" -o ${gff/.gff/_longest.gff}; done
+```
 
 
