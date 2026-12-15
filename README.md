@@ -203,3 +203,28 @@ Orthogroups can be found in:
 * Orthogroup_Sequences
 * Single_Copy_Orthologue_Sequences
 
+Possiamo utilizzare uno dei vari risultati di Orthofinder (Resolved gene trees) per fare il "pruning" tramite il programma DISCO. Questo processo si basa sul fatto che ci aspettiamo che i singoli gruppi di ortlogia siano coesi tra loro e che tagliando quindi alla base di questi sottogruppi questi rimangano coerenti. 
+
+```
+while IFS=' ' read -r OG tree; do python3 /home/PERSONALE/mirko.martini3/Lab_CompGeno/00_practice/99_scripts/disco.py -i <(echo "$tree") -o ../../../01_DISCO/${OG/:/}.nwk -d "|" -m 4 --remove_in_paralogs --keep-labels --verbose >> ../../../01_DISCO/disco.log; done < <(sed -E 's/[A-Z][a-z]{5}_//g; s/\)n[0-9]*+/\)/g' Resolved_Gene_Trees.txt)
+```
+
+Possiamo poi eliminare i file vuoti degli ortogruppi che non sono sopravvissuti al pruning tramite:
+
+`find . -size 0 -delete`
+
+Dobbiamo dunque creare un file per ogni sottogruppo inferito da DISCO:
+
+```
+ln -s /home/PERSONALE/mirko.martini3/Lab_CompGeno/00_practice/99_scripts/split_disco_output.sh
+
+bash ../split_disco_output.sh ../00_Orthofinder/Results_Dec15/Orthogroup_sequences/
+```
+
+Sarà stata creata una cartella in 05 Disco_OG (cambiamo nome in 02_Disco_OG `mv Disco_OG 02_Disco_OG`)
+
+`ls ../../../00_Orthofinder/ResultsDec15/Single_Copy_Orthologs_Sequences/*.fa |shuf -n200 > OG_for_speciestree.txt`
+
+`sed 's |../../../00_Orthofinder/ResultsDec15/Single_Copy_Orthologs_Sequences/||; s/.fa//' OG_for_speciestree.txt`
+
+
