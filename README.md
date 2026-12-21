@@ -192,6 +192,10 @@ done
 mv 00_pseudogene_name ../00_genome
 
 ```
+Cambiamo con il comando `awk '/^>/ {printf ">Anoste|protein%d\n", ++count; next} {print}' Anoste.faa > Anoste_changed` gli headers del proteoma di Anoste, in modo tale che gli headers siano tutti nella forma Anoste | protein[n].
+
+Facciamo la stessa cosa per gli altri proteomi interessati dalla nostra ricerca, uniformando anche i loro headers in nome.specie | nome.proteina `for prote in *.faa; do sed -i -E "s/(>.[^ ]+) gene\=gene-(.[^ ]+) (.+$)/>"${prote/.faa/}"\|\2/" "$prote"; done`
+
 Con i proteomi puliti possiamo dunque procedere con la creazione degli ortogruppi con Orthofinder:
 
 `orthofinder -f ../00_data/02_proteoms -t 10 -a 10 -o ./00_orthofinder`
@@ -226,5 +230,16 @@ Sarà stata creata una cartella in 05 Disco_OG (cambiamo nome in 02_Disco_OG `mv
 `ls ../../../00_Orthofinder/ResultsDec15/Single_Copy_Orthologs_Sequences/*.fa |shuf -n200 > OG_for_speciestree.txt`
 
 `sed 's |../../../00_Orthofinder/ResultsDec15/Single_Copy_Orthologs_Sequences/||; s/.fa//' OG_for_speciestree.txt`
+
+Trimming:
+`for aln in *; do bmge -i "$aln" -t AA -m BLOSUM62 -e 0.5 -g 0.4 -of ../01_trimmed/${aln/_aligned.faa/_trimmed.faa}; done`
+
+Bmge v.2
+
+Dopodichè vari passaggi che mi sono perso perchè stavo aggiustando l'orthofinder, comunque abbiamo usato IQTree 
+
+Otteniamo un file tsv che va modificato per adattarlo ai programmi successivi, rimuovendo l'ultima colonna "total" `cut -f 1,2,3,4,5,6,7 Orthogroups. GeneCount.tsv | sed -E 's/^/NONE\t/`
+
+
 
 
