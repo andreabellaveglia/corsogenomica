@@ -240,6 +240,11 @@ Dopodichè vari passaggi che mi sono perso perchè stavo aggiustando l'orthofind
 
 Otteniamo un file tsv che va modificato per adattarlo ai programmi successivi, rimuovendo l'ultima colonna "total" `cut -f 1,2,3,4,5,6,7 Orthogroups. GeneCount.tsv | sed -E 's/^/NONE\t/`
 
+Le analisi successive sono finalizzate alla trasformazione del nostro albero in un _time tree_. A questo scopo abbiamo precedentemente creato un file di calibrazione inferendo su _timetree.org_ i tempi di divergenza delle nostre specie.
+
+Per inferire il time tree utilizziamo CAFE, che utilizza il birth and death model. In più è possibile precisare durante l'analisi dei valori come _lambda_ che specifica il tasso evolutivo di una o più specie o _gamma_ che invece specifica il tasso evolutivo di una o più famiglie geniche.  
+
+`cafe5 -i <OG GENE COUNT> -t <NEWICK TIME TREE> -o Error_model -e`
 
 
 
